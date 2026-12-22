@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Nia's Game Jam</title>
+  <meta name="description" content="Grade 8 Unit 8 practice games: probability at Nia's weekend game jam.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="home">
+  <header class="home-header">
+    <h1>Nia's Game Jam</h1>
+    <p class="lede">Unit 8: Probability. Nia and her team have one weekend to build a video game: sort the playtesters, build the characters, test the dice and spinners, and balance the power-ups and card drafts. Pick a stage after each lesson. Calculators are allowed: open the 🧮 Calculator or the 📐 Toolkit in any game.</p>
+  </header>
+
+  <main>
+    <div class="cabinet">
+      <div class="marquee" aria-hidden="true">GAME JAM · PICK A STAGE</div>
+      <div class="screen">
+        <ol class="tiles" aria-label="Games">
+          <li>
+            <a class="tile live" href="player-sort/" data-game="player-sort">
+              <span class="tile-lesson">Lesson 1</span>
+              <span class="tile-icon" aria-hidden="true">🗂️</span>
+              <span class="tile-name">Player Sort</span>
+              <span class="tile-skill">Venn diagrams</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="character-builder/" data-game="character-builder">
+              <span class="tile-lesson">Lesson 2</span>
+              <span class="tile-icon" aria-hidden="true">🧙</span>
+              <span class="tile-name">Character Builder</span>
+              <span class="tile-skill">Tree diagrams and sample spaces</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="playtest-lab/" data-game="playtest-lab">
+              <span class="tile-lesson">Lesson 3</span>
+              <span class="tile-icon" aria-hidden="true">🧪</span>
+              <span class="tile-name">Playtest Lab</span>
+              <span class="tile-skill">Theoretical vs experimental</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="halfway-build/" data-game="halfway-build">
+              <span class="tile-lesson">Mid-unit · Boss</span>
+              <span class="tile-icon" aria-hidden="true">🛠️</span>
+              <span class="tile-name">Halfway Build</span>
+              <span class="tile-skill">Lessons 1 to 3</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="power-ups/" data-game="power-ups">
+              <span class="tile-lesson">Lesson 4</span>
+              <span class="tile-icon" aria-hidden="true">⚡</span>
+              <span class="tile-name">Power-Ups</span>
+              <span class="tile-skill">Independent events</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live" href="card-draft/" data-game="card-draft">
+              <span class="tile-lesson">Lesson 5</span>
+              <span class="tile-icon" aria-hidden="true">🃏</span>
+              <span class="tile-name">Card Draft</span>
+              <span class="tile-skill">Dependent events</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+          <li>
+            <a class="tile live boss" href="launch-day/" data-game="launch-day">
+              <span class="tile-lesson">Unit review · Boss</span>
+              <span class="tile-icon" aria-hidden="true">🚀</span>
+              <span class="tile-name">Launch Day</span>
+              <span class="tile-skill">The whole unit</span>
+              <span class="tile-status">Play</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <div class="controls" aria-hidden="true"><span class="stick"></span><span class="btn-dot a"></span><span class="btn-dot b"></span></div>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <p>Your stars are saved on this device only. Nothing is sent anywhere.</p>
+    <button type="button" class="link-button" id="reset-progress">Reset my stars</button>
+    <p><a href="teacher/">For teachers: how to use this site</a></p>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

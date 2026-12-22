@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Teacher Page · Nia's Game Jam</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game-page teacher-page">
+  <header class="topbar">
+    <a class="back" href="../">← Game jam</a>
+    <h1>Teacher page</h1>
+  </header>
+
+  <main class="game teacher">
+    <section class="share-card">
+      <div class="share-text">
+        <h2>Share the site</h2>
+        <p class="site-url">gdrutz-blip.github.io/unit8game</p>
+        <p>Post the link in Google Classroom, or write it on the board. Students type the address on a Chromebook or a phone.</p>
+        <div class="actions no-print">
+          <button type="button" class="btn primary" id="print-page">Print this page</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to use it</h2>
+      <ul>
+        <li><strong>After each lesson:</strong> every lesson has its own game. Students play it to review, in class as an early-finisher task or at home.</li>
+        <li><strong>At home:</strong> post the link in Google Classroom with the lesson’s game named, for example “Play Power-Ups after Lesson 4.”</li>
+        <li><strong>Mid-unit review:</strong> the Halfway Build mixes Lessons 1 to 3.</li>
+        <li><strong>Unit review:</strong> students pick the games for the lessons they found hardest, then try Launch Day. It covers all 5 lessons in the order of the test and asks them to pick the tool once.</li>
+        <li><strong>Playtest Lab simulator:</strong> one Lesson 3 question has <strong>Run 10</strong>, <strong>Run 100</strong> and <strong>Run 1000</strong> buttons that spin a spinner with new random results each time. It works well projected for a quick class discussion of why bigger samples land closer to the theoretical probability.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How each game works</h2>
+      <ul>
+        <li>Each round has 6 questions (the Halfway Build has 7, Launch Day has 11). The numbers are new every time.</li>
+        <li><strong>Probabilities can be typed any equivalent way:</strong> a fraction (3/10 or 6/20), a decimal (0.3) or a percent (30% or 30 %). Repeating decimals need at least 2 digits that count, like 0.17, 0.167 or 16.7% for 1/6. Answers that end, like 3/8 = 0.375, must be exact as decimals. Counts are whole numbers.</li>
+        <li>After <strong>one</strong> wrong try, students get a hint that uses the lesson’s key move. Common mistakes get their own feedback, for example counting “both” twice for “or”, dividing by the circle instead of the total, adding choices instead of multiplying, treating the 11 dice sums as equally likely, mixing up experimental and theoretical, adding probabilities for “and”, P + P for “at least one”, and keeping the same fraction after a card is taken out.</li>
+        <li>After a <strong>second</strong> wrong try, the game shows the worked solution, with the answer in lowest terms and as a percent. Students can then press <strong>Try a similar one</strong> for the same kind of question with new numbers. Practice questions don’t change their points.</li>
+        <li>Scoring: 2 points for a first-try answer, 1 for a second try. A finished round earns 1 to 3 stars, and the stage on the home screen gets a star.</li>
+        <li>Diagrams (2- and 3-circle Venn diagrams, tree diagrams, spinners, bags of tiles and marbles, a row of cards, the 6 × 6 dice grid) are drawn on the page with a text description for screen readers. Every part has a number or a word, so nothing depends on colour.</li>
+        <li>There are no timers. Nothing flashes.</li>
+        <li><strong>Calculator and Toolkit:</strong> calculators are allowed in Unit 8, so every game has a 🧮 Calculator and a 📐 Toolkit with the unit’s key ideas: P = favourable ÷ total, the 0 to 1 scale, 1 − P, the Venn “or” rule, the counting principle, experimental probability, expected count, independent and dependent events, and fraction, decimal and percent conversions. Both are closed until a student opens them. To turn the calculator off for the whole site, change <code>ENABLED</code> to <code>false</code> at the top of <code>assets/js/calculator.js</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The games</h2>
+      <div class="table-wrap">
+        <table class="teacher-table">
+          <thead><tr><th scope="col">Lesson</th><th scope="col">Game</th><th scope="col">Expectation</th><th scope="col">Students practise</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="../player-sort/">Player Sort</a></td><td>D2.1</td><td>Filling the “only” parts of a Venn diagram, finding “neither”, P(A and B), P(not A), P(A or B) = (n(A) + n(B) − n(both)) ÷ total, “only” and “neither” probabilities, and a 3-circle diagram (a circle’s total, exactly two, at least two).</td></tr>
+            <tr><td>2</td><td><a href="../character-builder/">Character Builder</a></td><td>D2.1</td><td>The counting principle (heroes × weapons × maps), reading a tree diagram’s sample space, P(one outcome), P(outcomes with a property), the 36 outcomes for two dice, P(a sum), and a coin, die and spinner together.</td></tr>
+            <tr><td>3</td><td><a href="../playtest-lab/">Playtest Lab</a></td><td>D2.2</td><td>Theoretical probability from a spinner, experimental probability from test results, expected counts, comparing a results table with the theoretical probability, the Run 10 / 100 / 1000 simulator, and whose result is closer.</td></tr>
+            <tr><td>Mid-unit</td><td><a href="../halfway-build/">Halfway Build (boss)</a></td><td>D2.1, D2.2</td><td>A mix of Lessons 1 to 3, plus a “Which tool?” question.</td></tr>
+            <tr><td>4</td><td><a href="../power-ups/">Power-Ups</a></td><td>D2.2</td><td>Independent events: a coin and a die, a spinner then a die, two rounds of a random power-up (with replacement), a percent drop chance twice, P(at least one) = 1 − P(none), expected trophies, and a two-round tree.</td></tr>
+            <tr><td>5</td><td><a href="../card-draft/">Card Draft</a></td><td>D2.2</td><td>Dependent events: drawing tiles without replacement, with vs without replacement, drafting from a deck of game cards, picking 2 testers from a group, a tree with changing branch probabilities, and at least one Legendary card.</td></tr>
+            <tr><td>Review</td><td><a href="../launch-day/">Launch Day (boss)</a></td><td>All</td><td>Two questions from each lesson in the order of the test (Venn diagrams, trees, theoretical vs experimental, independent, dependent), plus a “Which tool?” question.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Matches your unit rules</h2>
+      <ul>
+        <li>The story: Nia and her team build a video game over a weekend game jam. All names are made up.</li>
+        <li>Fractions are written as 3/10, spaces for thousands (10 000), metric only.</li>
+        <li>No “catch the mistake” questions and no “show another group” prompts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <ul>
+        <li>No logins, no accounts and no names. Nothing students type is sent anywhere. The site is set up to block it from contacting any server.</li>
+        <li>Stars are saved only in the browser on that device. On a shared Chromebook, use <strong>Reset my stars</strong> at the bottom of the home screen.</li>
+        <li>Because stars stay on the device, the site can’t show you student results. Ask students to show you their stars, or use your exit tickets.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../assets/js/teacher.js"></script>
+</body>
+</html>

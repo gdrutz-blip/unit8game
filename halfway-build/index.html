@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'">
+  <title>Halfway Build · Nia's Game Jam</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="game-page" data-game="halfway-build" data-bank="halfway">
+  <header class="topbar">
+    <a class="back" href="../">← Game jam</a>
+    <h1>🛠️ Halfway Build</h1>
+    <span class="score" id="score" aria-live="polite"></span>
+  </header>
+
+  <main class="game">
+    <p class="key-move"><strong>Boss round:</strong> Lessons 1 to 3, like the mid-unit review, plus a “Which tool?” question.</p>
+    <p class="small answer-tip">Type a probability as a fraction (3/10), a decimal (0.3) or a percent (30%). Any of them is right.</p>
+
+    <section id="play">
+      <div class="progress-row">
+        <span id="progress-label"></span>
+        <progress id="progress" max="7" value="0"></progress>
+      </div>
+
+      <form id="qform" novalidate>
+        <div id="question"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="check">Check</button>
+          <button type="button" class="btn primary" id="next" hidden>Next →</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="summary" class="summary" hidden></section>
+
+    <noscript><p class="feedback show">This game needs JavaScript turned on.</p></noscript>
+  </main>
+
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/figures.js"></script>
+  <script src="../assets/js/toolkit.js"></script>
+  <script src="../assets/js/calculator.js"></script>
+  <script src="../assets/js/lessons/l1.js"></script>
+  <script src="../assets/js/lessons/l2.js"></script>
+  <script src="../assets/js/lessons/l3.js"></script>
+  <script src="../assets/js/lessons/boss.js"></script>
+  <script src="../assets/js/play.js"></script>
+</body>
+</html>
