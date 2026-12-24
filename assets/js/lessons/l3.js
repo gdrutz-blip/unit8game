@@ -187,9 +187,49 @@
     });
   }
 
+  // Lesson 3 Task 6 (Real or Fake?): real coin flips almost always have a streak of 4 or more in 20 flips.
+  function longest(s) { var best = 1, run = 1; for (var i = 1; i < s.length; i++) { run = s[i] === s[i - 1] ? run + 1 : 1; best = Math.max(best, run); } return best; }
+  function heads(s) { return s.filter(function (x) { return x === 'H'; }).length; }
+  function realFlips() {
+    for (var t = 0; t < 500; t++) {
+      var s = []; for (var i = 0; i < 20; i++) s.push(Math.random() < 0.5 ? 'H' : 'T');
+      if (longest(s) >= 4 && longest(s) <= 6 && heads(s) >= 8 && heads(s) <= 12) return s;
+    }
+    return 'HHHHTTHTTTTTHHTHHHTT'.split('');
+  }
+  function fakeFlips() {
+    for (var t = 0; t < 500; t++) {
+      var s = [Math.random() < 0.5 ? 'H' : 'T'];
+      for (var i = 1; i < 20; i++) {
+        var same = s[i - 1] === s[i - 2] ? false : Math.random() < 0.3;
+        s.push(same ? s[i - 1] : (s[i - 1] === 'H' ? 'T' : 'H'));
+      }
+      if (longest(s) <= 2 && heads(s) >= 9 && heads(s) <= 11) return s;
+    }
+    return 'HTHTHHTHTTHTHTHHTHTH'.split('');
+  }
+  function streakQ(name, nextName) {
+    var other = nextName ? nextName() : 'Bea';
+    if (other === name) other = name === 'Bea' ? 'Ali' : 'Bea';
+    var real = realFlips(), fake = fakeFlips(), fakeFirst = Math.random() < 0.5;
+    var people = fakeFirst ? [[name, fake], [other, real]] : [[name, real], [other, fake]];
+    var faker = fakeFirst ? name : other, honest = fakeFirst ? other : name;
+    return new U.Q({
+      prompt: 'Two testers say they each flipped a coin 20 times. One of them made it up. Who?',
+      before: '<p class="scene">' + people.map(function (p) { return '<strong>' + p[0] + ':</strong> ' + p[1].join(' '); }).join('<br>') + '</p>',
+      fields: [{ label: 'Who made it up?', kind: 'choice', options: [people[0][0], people[1][0]], answer: fakeFirst ? 0 : 1,
+        mistakes: [{ test: function () { return true; }, msg: honest + '’s longest streak is ' + longest(fakeFirst ? real : fake) + ' in a row. Real flips almost always have a streak like that. Look at the other list’s streaks.' }] }],
+      success: faker + ' never gets more than 2 in a row. In 20 real flips, a streak of 4 or more happens about 77 % of the time. ' + honest + '’s streak of ' + longest(real) + ' looks real.',
+      hint: '<p>Find the longest streak (same result in a row) in each list. People who make up flips switch too often and avoid long streaks.</p>',
+      solution: U.steps([faker + ': longest streak 2, switches almost every flip', honest + ': longest streak ' + longest(real),
+        'Real flips usually have a streak of 4 or more, so <strong>' + faker + '</strong> made it up'])
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [spinnerQ, experimentalQ, expectedQ, tableQ, simQ, closerQ][index](name, nextName);
+    return [spinnerQ, experimentalQ, expectedQ, tableQ, simQ, closerQ, streakQ][index](name, nextName);
   }
   U.BANK.l3 = make;
+  U.BANK.l3.questions = 7;
 })();

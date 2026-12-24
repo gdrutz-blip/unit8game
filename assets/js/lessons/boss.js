@@ -61,25 +61,25 @@
 
   var HALFWAY = [
     from('l1', [0, 1]),
-    from('l1', [2, 3, 4, 5]),
+    from('l1', [2, 3, 4, 5, 6]),
     from('l2', [0, 1, 2]),
-    from('l2', [3, 4, 5]),
+    from('l2', [3, 4, 5, 6]),
     from('l3', [0, 1, 2]),
-    from('l3', [3, 4, 5]),
+    from('l3', [3, 4, 5, 6]),
     function () { return toolQ(['Venn diagram', 'Counting principle', 'Experimental probability', 'Expected count']); }
   ];
   var GRAND = [
     function () { return toolQ(U.TOOLS); },
     from('l1', [1, 2]),
-    from('l1', [3, 5]),
+    from('l1', [3, 5, 6]),
     from('l2', [0, 1, 2]),
     from('l2', [3, 4, 5]),
     from('l3', [0, 1]),
     from('l3', [2, 3, 5]),
     from('l4', [0, 1, 2]),
-    from('l4', [3, 4, 5]),
+    from('l4', [3, 4, 5, 6]),
     from('l5', [0, 2, 3]),
-    from('l5', [1, 4, 5])
+    from('l5', [1, 4, 5, 6])
   ];
 
   U.BANK.halfway = function (index, nextName) { return HALFWAY[index](nextName); };

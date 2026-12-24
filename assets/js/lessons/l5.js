@@ -136,9 +136,27 @@
     });
   }
 
+  // Lesson 5 Task 6 (First or Last?): every spot in the draw order has the same chance.
+  function orderQ(name) {
+    var n = U.randInt(4, 8), k = U.randInt(2, n), ord = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'][k - 1];
+    var chain = [];
+    for (var i = 0; i < k - 1; i++) chain.push((n - 1 - i) + '/' + (n - i));
+    chain.push('1/' + (n - k + 1));
+    return new U.Q({
+      prompt: n + ' friends draw from a box of ' + n + ' tickets. One ticket is golden. They draw one at a time and keep their ticket. ' + name + ' draws <strong>' + ord + '</strong>. What is P(' + name + ' gets the golden ticket)?',
+      fields: [{ label: 'P(' + name + ' gets golden)', kind: 'prob', answer: [1, n],
+        mistakes: [{ value: [1, n - k + 1], msg: 'That’s only true if everyone before ' + name + ' missed. Multiply by P(they all missed) too.' },
+          { value: [k, n], msg: 'Each spot gets one ticket. Work it through: the people before have to miss first.' }] }],
+      success: chain.join(' × ') + ' = 1/' + n + '. Every spot has the same chance.',
+      hint: '<p>Everyone before ' + name + ' has to miss (and the tickets aren’t put back). Then ' + name + ' has to pick the golden one from what’s left.</p>',
+      solution: U.steps(['Everyone before misses, then ' + name + ' hits: ' + chain.join(' × '), 'Most parts cancel: <strong>1/' + n + '</strong>', 'Going first or last makes no difference'])
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [bagQ, compareQ, deckQ, playersQ, treeQ, atLeastQ][index](name);
+    return [bagQ, compareQ, deckQ, playersQ, treeQ, atLeastQ, orderQ][index](name, nextName);
   }
   U.BANK.l5 = make;
+  U.BANK.l5.questions = 7;
 })();

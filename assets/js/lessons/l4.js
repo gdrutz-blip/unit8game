@@ -132,9 +132,43 @@
     });
   }
 
+  // Lesson 4 Task 7 (Which Upgrade?) and the test's spinner question (find the Gold sections from P(both)).
+  function upgradeQ(name) {
+    if (Math.random() < 0.4) {
+      var d = U.pick([4, 5, 6, 8, 10]), k = U.randInt(1, d - 1), both = U.red([k * k, d * d]);
+      return new U.Q({
+        prompt: 'Players spin ' + name + '’s spinner twice. It has ' + d + ' equal sections, and some are Gold. ' + name + ' wants P(Gold on both spins) = ' + P(both) + '. How many sections should be Gold?',
+        fields: [{ label: 'Gold sections', kind: 'num', answer: k,
+          mistakes: [{ value: k * k, msg: P(both) + ' is for two spins. Find P(Gold) on one spin first: what fraction times itself gives ' + P(both) + '?' },
+            { value: both[0], msg: P(both) + ' is for two spins. Which P(Gold) × P(Gold) gives ' + P(both) + '?' }] }],
+        success: k + '/' + d + ' × ' + k + '/' + d + ' = ' + (k * k) + '/' + (d * d) + (U.red([k * k, d * d])[1] !== d * d ? ' = ' + P(both) : '') + ', so ' + k + ' of the ' + d + ' sections.',
+        hint: '<p>The spins are independent: P(both) = P(Gold) × P(Gold). Try fractions with ' + d + ' on the bottom.</p>',
+        solution: U.steps(['P(Gold) × P(Gold) = ' + P(both), 'P(Gold) = ' + k + '/' + d + ' (' + k + '/' + d + ' × ' + k + '/' + d + ' = ' + (k * k) + '/' + (d * d) + ')', '<strong>' + k + '</strong> Gold sections'])
+      });
+    }
+    var p1 = U.pick([8, 9]), n = U.randInt(2, 4), p2 = U.pick([4, 5, 6]), miss = [10 - p2, 10], none = [1, 1];
+    for (var i = 0; i < n; i++) none = U.fmul(none, miss);
+    var win = U.fnot(none), better = win[0] / win[1] > p1 / 10 ? 1 : 0;
+    if (Math.abs(win[0] / win[1] - p1 / 10) < 1e-9) { n = 2; p2 = 5; none = [1, 4]; win = [3, 4]; better = 0; }
+    var opts = ['Laser (1 shot, P(hit) = 0.' + p1 + ')', 'Multi Shot (' + n + ' shots, each P(hit) = 0.' + p2 + ')'];
+    return new U.Q({
+      prompt: name + '’s boss fight has two upgrades. You win if <strong>at least one</strong> shot hits, and the shots are independent. ' + opts[0] + ' or ' + opts[1] + '?',
+      fields: [{ label: 'P(Multi Shot wins)', kind: 'prob', answer: win,
+          mistakes: [{ value: [Math.min(n * p2, 10), 10], msg: 'Adding the shots can go past 1. Find P(every shot misses) and take it from 1.' },
+            { value: none, msg: 'That’s P(every shot misses). Take it away from 1.' }] },
+        { label: 'Better upgrade', kind: 'choice', options: opts, answer: better,
+          mistakes: [{ test: function () { return true; }, msg: 'Compare ' + U.dec(win) + ' with 0.' + p1 + '.' }] }],
+      success: 'Multi Shot: 1 − ' + U.dec(miss) + (n > 1 ? '^' + n : '') + ' = ' + U.dec(win) + '. Laser: 0.' + p1 + '. ' + (better ? 'Multi Shot' : 'Laser') + ' is better.',
+      hint: '<p>At least one hit = 1 − P(every shot misses). Each shot misses with P = ' + U.dec(miss) + '.</p>',
+      solution: U.steps(['P(all ' + n + ' miss) = ' + U.dec(miss) + ' multiplied ' + n + ' times = ' + U.dec(none), 'P(Multi Shot wins) = 1 − ' + U.dec(none) + ' = <strong>' + U.dec(win) + '</strong>',
+        'Laser: 0.' + p1 + ', so <strong>' + (better ? 'Multi Shot' : 'Laser') + '</strong> is better'])
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [coinDieQ, spinnerDieQ, twiceQ, atLeastQ, expectedQ, treeQ][index](name);
+    return [coinDieQ, spinnerDieQ, twiceQ, atLeastQ, expectedQ, treeQ, upgradeQ][index](name, nextName);
   }
   U.BANK.l4 = make;
+  U.BANK.l4.questions = 7;
 })();
