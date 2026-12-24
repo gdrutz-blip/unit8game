@@ -149,9 +149,30 @@
     });
   }
 
+  // Lesson 1 Task 6 (Broken Survey?): percents that add past 100 % are people counted twice.
+  function overlapQ(name) {
+    var pa = 5 * U.randInt(8, 16), pb = 5 * U.randInt(Math.max(8, 21 - pa / 5 + 1), 18), lo = pa + pb - 100, hi = Math.min(pa, pb);
+    if (lo <= 0 || lo === hi) { pa = 60; pb = 70; lo = 30; hi = 60; }
+    return new U.Q({
+      prompt: name + '’s teammate posts: “Our survey says ' + pa + ' % of testers play on a phone and ' + pb + ' % play on a console. That’s ' + (pa + pb) +
+        ' %, so the survey is broken.” It isn’t broken: some testers do both. What is the <strong>smallest</strong> and the <strong>largest</strong> percent who could play on both?',
+      fields: [{ label: 'Smallest percent on both', kind: 'num', answer: lo, suffix: '%',
+          mistakes: [{ value: pa + pb, msg: 'That’s the two circles added. The extra over 100 % is the overlap.' },
+            { value: 0, msg: 'The circles add to ' + (pa + pb) + ' %, more than everyone. At least ' + (pa + pb) + ' − 100 = ' + lo + ' % must be in both.' }] },
+        { label: 'Largest percent on both', kind: 'num', answer: hi, suffix: '%',
+          mistakes: [{ value: Math.max(pa, pb), msg: 'Both can’t be bigger than the smaller circle: only ' + hi + ' % play on ' + (pa < pb ? 'a phone' : 'a console') + '.' },
+            { value: 100, msg: 'The overlap sits inside each circle, so it can’t be bigger than the smaller one (' + hi + ' %).' }] }],
+      success: 'Smallest: ' + pa + ' + ' + pb + ' − 100 = ' + lo + ' % (nobody plays neither). Largest: ' + hi + ' % (the smaller circle sits inside the bigger one).',
+      hint: '<p>If nobody plays neither, the circles cover 100 %, and the extra over 100 % is counted twice. The overlap can never be bigger than the smaller circle.</p>',
+      solution: U.steps(['Smallest: ' + pa + ' % + ' + pb + ' % − 100 % = <strong>' + lo + ' %</strong> (no one plays neither)',
+        'Largest: the smaller circle is ' + hi + ' %, so at most <strong>' + hi + ' %</strong> play on both'])
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [fillQ, neitherQ, andNotQ, orQ, onlyQ, threeQ][index](name);
+    return [fillQ, neitherQ, andNotQ, orQ, onlyQ, threeQ, overlapQ][index](name, nextName);
   }
   U.BANK.l1 = make;
+  U.BANK.l1.questions = 7;
 })();

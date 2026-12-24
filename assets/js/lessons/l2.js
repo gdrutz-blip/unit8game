@@ -166,9 +166,40 @@
     });
   }
 
+  // Lesson 2 Task 6 (Make It 1 in 4): pick the two-dice rule with the probability Nia wants.
+  var RULES = [
+    ['the product is odd', function (a, b) { return a * b % 2 === 1; }], ['both dice are even', function (a, b) { return a % 2 === 0 && b % 2 === 0; }],
+    ['the sum is 8, 10 or 12', function (a, b) { return [8, 10, 12].indexOf(a + b) >= 0; }], ['the sum is even', function (a, b) { return (a + b) % 2 === 0; }],
+    ['the sum is 7', function (a, b) { return a + b === 7; }], ['you roll doubles', function (a, b) { return a === b; }],
+    ['the numbers differ by 1', function (a, b) { return Math.abs(a - b) === 1; }], ['the product is a multiple of 5', function (a, b) { return a * b % 5 === 0; }],
+    ['the sum is 11 or 12', function (a, b) { return a + b >= 11; }], ['the sum is 10 or more', function (a, b) { return a + b >= 10; }],
+    ['the product is even', function (a, b) { return a * b % 2 === 0; }], ['the sum is 4 or less', function (a, b) { return a + b <= 4; }],
+    ['both dice are less than 3', function (a, b) { return a < 3 && b < 3; }], ['the numbers differ by 3 or more', function (a, b) { return Math.abs(a - b) >= 3; }]
+  ];
+  function cells(fn) { var n = 0; for (var a = 1; a <= 6; a++) for (var b = 1; b <= 6; b++) if (fn(a, b)) n++; return n; }
+  function ruleQ(name) {
+    var all = RULES.map(function (r) { return { t: r[0], n: cells(r[1]) }; });
+    var target = U.pick([9, 6, 3, 18]);
+    var right = U.pick(all.filter(function (r) { return r.n === target; }));
+    var others = U.shuffle(all.filter(function (r) { return r.n !== target; })), opts = [right], seen = {};
+    seen[target] = 1;
+    others.forEach(function (r) { if (opts.length < 4 && !seen[r.n]) { seen[r.n] = 1; opts.push(r); } });
+    opts = U.shuffle(opts);
+    var want = U.red([target, 36]);
+    return new U.Q({
+      prompt: name + ' is making a two-dice mini-game. She wants a rule that wins with probability exactly <strong>' + P(want) + '</strong>. Which rule works? (Use the 36-cell table.)',
+      fields: [{ label: 'The player wins when…', kind: 'choice', options: opts.map(function (r) { return r.t; }), answer: opts.indexOf(right),
+        mistakes: opts.map(function (r, i) { return { value: i, msg: '“' + r.t + '” works in ' + r.n + ' of the 36 cells: ' + P(U.red([r.n, 36])) + '.' }; }) }],
+      success: '“' + right.t + '” works in ' + target + ' of the 36 cells: ' + target + '/36 = ' + P(want) + '.',
+      hint: '<p>' + P(want) + ' of 36 cells is ' + target + ' cells. Count the cells for each rule in a 6 × 6 table.</p>',
+      solution: '<ul>' + opts.map(function (r) { return '<li>' + r.t + ': ' + r.n + '/36' + (r === right ? ' = <strong>' + P(want) + '</strong>' : '') + '</li>'; }).join('') + '</ul>'
+    });
+  }
+
   function make(index, nextName) {
     var name = nextName();
-    return [countQ, treeQ, propertyQ, diceSumQ, diceEventQ, threeStepQ][index](name);
+    return [countQ, treeQ, propertyQ, diceSumQ, diceEventQ, threeStepQ, ruleQ][index](name, nextName);
   }
   U.BANK.l2 = make;
+  U.BANK.l2.questions = 7;
 })();
